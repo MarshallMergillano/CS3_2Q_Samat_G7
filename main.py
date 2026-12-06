@@ -8,7 +8,7 @@ def main():
   while True:
     print("\n---Music Playlist Menu---")
     print(f"Total songs: {playlist.count()}")
-    choice = input("What would you like to do?(add, get, get all, remove or exit)")
+    choice = input("What would you like to do?(add, get, get all, remove or exit)").strip().lower()
 
     if choice == "add":
       title = input("Enter song title: ")
@@ -20,7 +20,7 @@ def main():
       playlist.add(new_song)
       print(f"{title} has been added to the playlist")
       
-    elif choice == "get all":
+    elif choice == "get":
       search_title = input("Enter the song title to look for: ")
       song = playlist.getBy(search_title)
       if song:
@@ -34,7 +34,7 @@ def main():
           print("This song is not in the playlist")
         
    elif choice == "get all":
-      songs = my_playlist.getAll()
+      songs = playlist.getAll()
       if not songs:
           print("The playlist is currently empty.")
       else:
@@ -44,7 +44,8 @@ def main():
             
     elif choice == "remove":
         remove_title = input("Enter the song title you want to remove: ")
-        if my_playlist.removeBy(remove_title):
+
+        if playlist.removeBy(remove_title):
           print(f"'{remove_title}' was successfully removed.")
         else:
           print("Song cannot be found. Nothing was removed.")
