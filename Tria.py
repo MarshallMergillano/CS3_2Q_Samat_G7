@@ -1,5 +1,6 @@
 
-# Joshua Isiah D. Tria
+# Joshua Tria
+
 
 class Song:
 
@@ -13,9 +14,5 @@ class Song:
   def __str__(self):
     return f"{self.title} - {self.artist}"
 
-  def show_details(self):
-    print("Title:", self.title)
-    print("Artist:", self.artist)
-    print("Album:", self.album)
-    print("Duration:", self.duration)
-    print("Language:", self.language)
+  def count(self):
+    return len(self.title.split())
